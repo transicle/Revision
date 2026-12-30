@@ -5,7 +5,7 @@ An easy to use self hosted [ScramJet](https://github.com/MercuryWorkshop/ScramJe
 ---
 
 ### Installing and Using Revision
-Revision is intended to be used in a Linux environment using [Bash](https://en.wikipedia.org/wiki/Bash_(Unix_shell)) (.sh), however, ~~Windows may work if you have [Git Bash](https://git-scm.com/downloads) installed~~.
+Revision is intended to be used in a Linux environment using [Bash](https://en.wikipedia.org/wiki/Bash_(Unix_shell)) (.sh).
 
 [GitHub Codespaces](https://github.com/codespaces) _is recommended_ for self hosting as it serves Revision on a URL with the port built in. Create a new Codespace by clicking the green "**Code**" button, then clicking the plus (**+**) to create a new environment.
 
@@ -21,6 +21,8 @@ bash scripts/init.sh
 As of **March 3rd, 2026**, I patched various bugs with GitHub Codespaces (hopefully) and now port auto forwarding should be resolved. Optimizations and overall bug fixes have been patched as well. After the setup for Revision is finished, it should automatically open a new tab with the proxy for you to use.
 
 As of **April 27th, 2026**, I fixed Revision to work for the latest versions of ScramJet, as they completely redesigned their proxy's architecture. Revision now injects into the demo pages for ScramJet and works flawlessly. Revision also supports searches as well as links, using the DuckDuckGo search engine.
+
+As of **December 29th, 2026**, I finally got the motivation to go and fix Revision as a whole, it should not work flawlessly for ScramJet and update properly.
 
 ---
 

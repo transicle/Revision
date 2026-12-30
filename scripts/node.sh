@@ -1,37 +1,33 @@
 #!/bin/bash
-# This script is intended to fix the version issue with Node.js.
-# Apparently, GitHub Codespaces (from what I can tell) comes installed with an older
-# version of Node.js, so let's just reinstall it!
-#
-# Requirements:
-# ~ NVM (Node Version Manager, installed with Node.js)
-
+# Ensures a modern Node.js runtime (v20+) is available.
 set -euo pipefail
 
-if [ ! -d "$HOME/.nvm" ] && [ ! -d "/usr/local/share/nvm" ]; then
-  echo "NVM not found. Installing..."
-  curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
-fi
+MIN_MAJOR=20
 
-if [ -d "$HOME/.nvm" ]; then
-  export NVM_DIR="$HOME/.nvm"
-elif [ -d "/usr/local/share/nvm" ]; then
-  export NVM_DIR="/usr/local/share/nvm"
-fi
+has_modern_node() {
+    if ! command -v node >/dev/null 2>&1; then
+        return 1
+    fi
+    local major
+    major="$(node -p 'Number(process.versions.node.split(".")[0])' 2>/dev/null || echo 0)"
+    [ "$major" -ge "$MIN_MAJOR" ]
+}
 
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+if ! has_modern_node; then
+    if [ ! -d "$HOME/.nvm" ] && [ ! -d "/usr/local/share/nvm" ]; then
+        echo "Node.js >= v${MIN_MAJOR} not found. Installing NVM..."
+        curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
+    fi
 
-if ! command -v node >/dev/null 2>&1; then
-  nvm install node
-else
-  nvm use node >/dev/null || nvm install node
+    if [ -d "$HOME/.nvm" ]; then
+        export NVM_DIR="$HOME/.nvm"
+    elif [ -d "/usr/local/share/nvm" ]; then
+        export NVM_DIR="/usr/local/share/nvm"
+    fi
+
+    [ -s "${NVM_DIR:-}/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+    nvm install --lts
+    nvm use --lts >/dev/null
 fi
 
 echo "Node.js ready: $(node -v)"
-
-if ! command -v pnpm >/dev/null 2>&1; then
-  npm install -g pnpm
-fi
-
-echo "PNPM ready: $(pnpm --version)"

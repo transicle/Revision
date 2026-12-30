@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="icon" type="image/x-icon" href="https://www.google.com/favicon.ico" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&family=Zilla+Slab:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="/styles.css" />
+		<title>duck images - Google Search</title>
+		<script src="/scramjet/scramjet.js"></script>
+		<script src="/controller/controller.api.js"></script>
+		<script src="/libcurl/index.js"></script>
+		<script src="/js/ui.js"></script>
+	</head>
+	<body id="app" class="landing-body">
+		<main>
+			<h1 class="center landing-title">
+				Revision
+				<span class="noto-sans-jp title-jp">リビジョン</span>
+			</h1>
+			<p class="center">
+				<b>A brand new way</b> to bypass censorship using a dynamic PORT system, working for the latest ScramJet versions.
+			</p>
+			<p class="center subtitle">
+				<b>
+					Based on the lightweight
+					<a href="https://github.com/MercuryWorkshop/ScramJet" target="_blank" rel="noopener noreferrer">
+						<span class="scramjet-accent"><i>ScramJet</i></span>
+					</a>
+					proxy server ~
+				</b>
+			</p>
+			<form id="primary-search-form" class="frame">
+				<input
+					id="search"
+					class="no-cursor"
+					autocomplete="off"
+					autocapitalize="off"
+					placeholder="Search DuckDuckGo or enter URL ..."
+					value=""
+				/>
+				<button id="primary-search-action" class="primary-search-action" type="submit" aria-label="Search or open URL">
+					<svg
+						class="search-icon"
+						xmlns="http://www.w3.org/2000/svg"
+						width="20"
+						height="20"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+					>
+						<path d="m21 21-4.34-4.34" />
+						<circle cx="11" cy="11" r="8" />
+					</svg>
+				</button>
+			</form>
+			<div class="center credits">
+				<h2>Thank You ❤️</h2>
+				<ul class="credits-list">
+					<li>
+						<b>
+							<a href="https://github.com/MercuryWorkshop/ScramJet" target="_blank" rel="noopener noreferrer">
+								<i>Mercury Workshop</i>
+							</a>
+						</b>
+						~ ScramJet proxy server
+					</li>
+				</ul>
+			</div>
+		</main>
+		<footer>
+			<img
+				src="https://raw.githubusercontent.com/transicle/Revision/1bde2322cdb28d5121d7f93d82b8aac62db87cb1/public/assets/GitHub.svg"
+				alt="GitHub"
+				width="25"
+				height="25"
+			/>
+			<p class="center">
+				<b>
+					<a href="https://github.com/transicle/Revision" target="_blank" rel="noopener noreferrer">
+						Support us on GitHub
+					</a>
+				</b>
+				<span class="footer-meta">
+					• <b>Want to help</b>? Contact me on
+					<a href="https://discord.com/users/1002377371892072498" target="_blank" rel="noopener noreferrer">
+						<i><b>Discord</b></i>
+					</a>
+					for more information! (<b>transicle</b>)
+				</span>
+			</p>
+		</footer>
+	</body>
+</html>
